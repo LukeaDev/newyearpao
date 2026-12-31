@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0821">
+<title>Another New Year With You ♡</title>
+<style>
+:root{
+  --night:#0d0821;
+  --pink:#ffb6d5;
+  --rose:#ff88ba;
+  --cream:#fff7f0;
+  --gold:#ffe4a8;
+  --lav:#d4c4ff;
+}
+/*my arm hurts*/
+
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+  font-family:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  color:var(--cream);
+  background:
+    radial-gradient(circle at 20% 20%, rgba(168,120,255,.16), transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(255,140,195,.14), transparent 40%),
+    radial-gradient(ellipse at 50% 108%, #4a235a 0%, #231440 38%, #0e0924 100%);
+  -webkit-tap-highlight-color:transparent;
+}
+
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+
+/* Soft ambient aurora/horizon glow */
+.glow{
+  position:fixed;inset:auto -10vw -24vh;height:58vh;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 70%,rgba(255,137,190,.26),rgba(196,154,255,.14) 45%,transparent 72%);
+  animation:breathe 7s ease-in-out infinite alternate;
+}
+@keyframes breathe{
+  0%{opacity:.75;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.06)}
+}
+
+/* Soft flash when big finale bursts trigger */
+.flash{
+  position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 50% 35%, rgba(255,215,238,.28), transparent 65%);
+  opacity:0;transition:opacity .65s ease-out;
+}
+.flash.on{opacity:1;transition:opacity .08s ease-in}
+
+/* Floating corner sparkles */
+.corner{
+  position:fixed;z-index:3;color:rgba(255,228,242,.72);
+  font-size:clamp(18px,2.8vw,32px);pointer-events:none;
+  text-shadow:0 0 14px rgba(255,175,215,.75);
+  animation:float 5s ease-in-out infinite;
+}
+.c1{top:6%;left:6%;animation-delay:0s}
+.c2{top:10%;right:7%;animation-delay:-1.4s;font-size:clamp(22px,3.2vw,36px)}
+.c3{bottom:9%;left:8%;animation-delay:-2.6s}
+.c4{bottom:7%;right:7%;animation-delay:-3.8s}
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1);opacity:.65}
+  50%{transform:translateY(-10px) scale(1.12);opacity:1}
+}
+
+.scene{
+  position:relative;z-index:2;min-height:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:max(20px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom));
+  text-align:center;
+  pointer-events:none;
+}
+
+.card{
+  position:relative;
+  width:min(820px,100%);
+  padding:clamp(28px,5vh,54px) clamp(20px,5vw,56px);
+  border-radius:32px;
+  background:linear-gradient(180deg, rgba(38,22,68,.52) 0%, rgba(22,13,44,.42) 100%);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border:1px solid rgba(255,222,238,.28);
+  box-shadow:
+    0 24px 70px rgba(8,4,22,.55),
+    inset 0 1px 0 rgba(255,244,250,.35),
+    0 0 60px rgba(255,140,200,.12);
+  display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,22px);
+  pointer-events:auto;
+}
+
+/* Cute subtle crown / bow sparkle above eyebrow */
+.badge{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:6px 16px;border-radius:999px;
+  background:rgba(255,182,213,.12);
+  border:1px solid rgba(255,210,232,.3);
+  font-size:clamp(10px,1.3vw,13px);
+  letter-spacing:.26em;text-transform:uppercase;
+  color:#ffd6e9;font-weight:700;
+  box-shadow:0 0 20px rgba(255,160,205,.18);
+}
+
+.year{
+  font-size:clamp(74px,16vw,176px);
+  line-height:.88;
+  letter-spacing:-.06em;
+  font-weight:900;
+  margin:2px 0;
+  background:linear-gradient(110deg, #fff5fa 10%, #ffb8d9 32%, #fff0b8 52%, #d8c4ff 76%, #fff5fa 95%);
+  background-size:220% auto;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 24px rgba(255,145,200,.55)) drop-shadow(0 10px 0 rgba(56,22,74,.45));
+  animation:shimmer 6s linear infinite, gentleBob 4.5s ease-in-out infinite;
+}
+@keyframes shimmer{to{background-position:220% center}}
+@keyframes gentleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+.title{
+  font-size:clamp(22px,4vw,42px);
+  line-height:1.15;font-weight:800;
+  color:#ffeaf3;
+  text-shadow:0 0 20px rgba(255,145,198,.35);
+}
+
+.divider{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:min(240px,65%);color:rgba(255,220,238,.7);font-size:13px;
+}
+.divider::before,.divider::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(255,214,234,.6), transparent);
+}
+
+.message{
+  max-width:620px;
+  font-size:clamp(14.5px,2vw,20px);
+  line-height:1.72;
+  color:#f9ecf4;
+  margin:0 auto;
+  text-wrap:balance;
+}
+.message .name{
+  display:inline-block;
+  margin-top:6px;
+  color:#ffc2de;
+  font-weight:800;
+  text-shadow:0 0 16px rgba(255,140,195,.45);
+}
+
+.heart{
+  display:inline-block;color:#ff94c4;
+  filter:drop-shadow(0 0 10px rgba(255,120,180,.7));
+  animation:beat 1.4s ease-in-out infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1)}
+  18%{transform:scale(1.26)}
+  36%{transform:scale(1.06)}
+  54%{transform:scale(1.18)}
+}
+
+.actions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:4px;
+}
+button{
+  position:relative;overflow:hidden;
+  border:1px solid rgba(255,235,245,.65);
+  border-radius:999px;
+  padding:14px 28px;
+  background:linear-gradient(135deg,#ffc2df 0%,#e2ccff 55%,#ffe4b5 100%);
+  background-size:180% 180%;
+  color:#2d1942;
+  font:800 14.5px ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,sans-serif;
+  letter-spacing:.03em;
+  box-shadow:0 10px 32px rgba(255,145,202,.32), inset 0 1px 0 rgba(255,255,255,.7);
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background-position .4s ease;
+}
+button:hover{
+  transform:translateY(-2px) scale(1.02);
+  background-position:100% 50%;
+  box-shadow:0 14px 38px rgba(255,145,202,.46), inset 0 1px 0 rgba(255,255,255,.85);
+}
+button:active{transform:scale(.96)}
+
+.hint{
+  font-size:12px;
+  color:rgba(255,239,248,.68);
+  letter-spacing:.09em;
+}
+
+@media (max-height:660px){
+  .card{padding:20px 22px;gap:10px;border-radius:24px}
+  .message{font-size:clamp(13px,1.8vw,16.5px);line-height:1.55}
+  button{padding:10px 22px;font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .heart,.year,.corner,.glow{animation:none}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-label="Colorful heart and sparkle fireworks bursting in the night sky"></canvas>
+<div class="glow"></div>
+<div class="flash" id="flash"></div>
+<div class="corner c1">✧</div>
+<div class="corner c2">♡</div>
+<div class="corner c3">✦</div>
+<div class="corner c4">⋆</div>
+
+<main class="scene">
+  <section class="card">
+    <div class="badge">✦ a little midnight wish for us ✦</div>
+    <div class="year">2027</div>
+    <div class="title">Another New Year with you, Paopao <span class="heart">♡</span></div>
+    <div class="divider"><span>♡</span></div>
+    <p class="message">
+      Happy New Year, my love. Thank you for being part of my days and making life sweeter.
+      Here’s to more memories, more laughter, more little adventures, and more years side by side.
+      No matter what this year brings, I’m happy I get to welcome it with you.<br>
+      <span class="name">I love you, Paopao. Always. ♡</span>
+    </p>
+    <div class="actions">
+      <button id="more" type="button">send us more fireworks ✨</button>
+    </div>
+    <div class="hint">tap anywhere in the sky for a wish ♡</div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const flash = document.getElementById('flash');
+
+  let w = 0, h = 0, dpr = 1;
+  let particles = [], rockets = [], stars = [], shooters = [], lastAuto = 0;
+
+  const palettes = [
+    ['#ff9fc9', '#ffd1e8', '#fff4f9'],
+    ['#ffe0a3', '#ffb9d6', '#fff8e6'],
+    ['#c8b6ff', '#ffb6d5', '#f2ecff'],
+    ['#a8e6cf', '#ffe6a7', '#ffffff'],
+    ['#b9dcff', '#ffc4e1', '#fff4e8']
+  ];
+
+  function triggerFlash() {
+    flash.classList.add('on');
+    setTimeout(() => flash.classList.remove('on'), 90);
+  }
+
+  function initStars() {
+    stars = [];
+    const count = Math.min(120, Math.max(55, Math.floor((w * h) / 14000)));
+    for (let i = 0; i < count; i++) {
+      stars.push({
+        x: Math.random() * w,
+        y: Math.random() * h * 0.88,
+        r: Math.random() * 1.6 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.001 + Math.random() * 0.0022
+      });
+    }
+  }
+
+  function resize() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    w = innerWidth;
+    h = innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initStars();
+  }
+  addEventListener('resize', resize, { passive: true });
+  resize();
+
+  function addParticle(x, y, vx, vy, color, size, life, drag = 0.982, gravity = 0.032) {
+    particles.push({
+      x, y, px: x, py: y,
+      vx, vy, color, size,
+      life, max: life,
+      drag, gravity,
+      twinkle: Math.random() > 0.65
+    });
+  }
+
+  function burstHeart(x, y, power = 1) {
+    const pal = palettes[0];
+    const count = Math.round(52 * power);
+    for (let i = 0; i < count; i++) {
+      const t = (i / count) * Math.PI * 2;
+      const hx = 16 * Math.pow(Math.sin(t), 3);
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      const scale = 0.19 * power;
+      const jitter = 0.94 + Math.random() * 0.12;
+      addParticle(
+        x, y,
+        hx * scale * jitter,
+        hy * scale * jitter,
+        pal[i % pal.length],
+        Math.random() * 2.1 + 1.4,
+        78 + Math.random() * 32,
+        0.978,
+        0.024
+      );
+    }
+    // inner sparkle ring
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      addParticle(x, y, Math.cos(a) * 1.4 * power, Math.sin(a) * 1.4 * power, '#fff4e8', 1.4, 48, 0.97, 0.015);
+    }
+  }
+
+  function burstPeony(x, y, power = 1) {
+    const pal = palettes[Math.floor(Math.random() * palettes.length)];
+    const count = Math.round(78 * power);
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (Math.random() * 4.6 + 1.0) * power;
+      addParticle(
+        x, y,
+        Math.cos(a) * s,
+        Math.sin(a) * s,
+        pal[Math.floor(Math.random() * pal.length)],
+        Math.random() * 2.2 + 1.0,
+        62 + Math.random() * 42,
+        0.982,
+        0.032
+      );
+    }
+    // outer glitter halo
+    const ring = Math.round(24 * power);
+    for (let i = 0; i < ring; i++) {
+      const a = (i / ring) * Math.PI * 2;
+      const s = 2.6 * power;
+      addParticle(x, y, Math.cos(a) * s, Math.sin(a) * s, pal[2], 1.5, 52, 0.978, 0.02);
+    }
+  }
+
+  function burst(x, y, power = 1, forceHeart = false) {
+    if (forceHeart || Math.random() < 0.36) {
+      burstHeart(x, y, power * 1.08);
+    } else {
+      burstPeony(x, y, power);
+    }
+  }
+
+  function launch(x = w * (0.1 + Math.random() * 0.8), y = h * (0.14 + Math.random() * 0.38), forceHeart = false) {
+    const pal = palettes[Math.floor(Math.random() * palettes.length)];
+    rockets.push({
+      x: Math.max(36, Math.min(w - 36, x)),
+      y: h + 10,
+      px: x,
+      py: h + 10,
+      target: y,
+      v: 6.2 + Math.random() * 2.2,
+      color: pal[0],
+      forceHeart
+    });
+  }
+
+  function spawnShooter() {
+    shooters.push({
+      x: Math.random() * w * 0.7,
+      y: Math.random() * h * 0.35,
+      vx: 7 + Math.random() * 4,
+      vy: 2.2 + Math.random() * 1.6,
+      life: 46,
+      max: 46
+    });
+  }
+
+  function frame(t) {
+    ctx.clearRect(0, 0, w, h);
+
+    // Twinkling stars
+    for (const s of stars) {
+      const tw = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+      ctx.fillStyle = `rgba(255,240,250,${tw})`;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Occasional shooting star
+    if (Math.random() < 0.004 && shooters.length < 2) spawnShooter();
+    shooters = shooters.filter(sh => {
+      sh.x += sh.vx;
+      sh.y += sh.vy;
+      sh.life--;
+      const alpha = Math.max(0, sh.life / sh.max);
+      const grad = ctx.createLinearGradient(sh.x, sh.y, sh.x - sh.vx * 7, sh.y - sh.vy * 7);
+      grad.addColorStop(0, `rgba(255,242,248,${alpha})`);
+      grad.addColorStop(1, 'rgba(255,190,225,0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(sh.x, sh.y);
+      ctx.lineTo(sh.x - sh.vx * 7, sh.y - sh.vy * 7);
+      ctx.stroke();
+      return sh.life > 0;
+    });
+
+    // Gentle auto-launches
+    if (t - lastAuto > 900) {
+      launch();
+      lastAuto = t;
+    }
+
+    // Rockets with soft trails
+    rockets = rockets.filter(r => {
+      r.px = r.x;
+      r.py = r.y;
+      r.y -= r.v;
+      r.v *= 0.992;
+
+      ctx.strokeStyle = r.color;
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(r.px, r.py + 12);
+      ctx.lineTo(r.x, r.y);
+      ctx.stroke();
+
+      ctx.fillStyle = '#fff9fc';
+      ctx.beginPath();
+      ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (r.y <= r.target) {
+        burst(r.x, r.y, 0.9 + Math.random() * 0.5, r.forceHeart);
+        return false;
+      }
+      return true;
+    });
+
+    // Burst particles with crisp glowing tails
+    particles = particles.filter(p => p.life > 0);
+    for (const p of particles) {
+      p.px = p.x;
+      p.py = p.y;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vx *= p.drag;
+      p.vy = p.vy * p.drag + p.gravity;
+      p.life--;
+
+      let alpha = Math.max(0, p.life / p.max);
+      if (p.twinkle && p.life < p.max * 0.45) {
+        alpha *= 0.55 + 0.45 * Math.sin(t * 0.04 + p.x);
+      }
+
+      ctx.globalAlpha = alpha * 0.55;
+      ctx.strokeStyle = p.color;
+      ctx.lineWidth = p.size;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Opening salvo
+  setTimeout(() => launch(w * 0.22, h * 0.30, true), 200);
+  setTimeout(() => launch(w * 0.78, h * 0.25, false), 550);
+  setTimeout(() => launch(w * 0.50, h * 0.16, true), 950);
+
+  // Grand finale button
+  document.getElementById('more').addEventListener('click', () => {
+    triggerFlash();
+    for (let i = 0; i < 7; i++) {
+      setTimeout(() => {
+        const isHeart = i % 2 === 0;
+        launch(w * (0.1 + Math.random() * 0.8), h * (0.12 + Math.random() * 0.36), isHeart);
+      }, i * 165);
+    }
+  });
+
+  // Tap anywhere in the sky for a firework burst
+  addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    burst(e.clientX, e.clientY, 1.15, Math.random() < 0.5);
+  });
+})();
+</script>
+</body>
+</html>
